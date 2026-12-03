@@ -4,6 +4,17 @@ A desktop app for exploring a student-grades dataset. It shows the data in a tab
 
 Built with Python, Tkinter, pandas, matplotlib and seaborn.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Data table](docs/screenshots/data-table.png) | ![Scatter plot](docs/screenshots/scatter-plot.png) |
+| Data table | Scatter plot: study hours vs final score, colored by pass/fail |
+| ![Box plot](docs/screenshots/box-plot.png) | ![Histogram](docs/screenshots/histogram.png) |
+| Box plot grouped by gender | Histogram with density curve |
+| ![Mean](docs/screenshots/mean.png) | ![Variance and standard deviation](docs/screenshots/variance-std.png) |
+| Mean: results table, formula and chart | Variance and standard deviation |
+
 ## Features
 
 **Data**
@@ -87,7 +98,7 @@ The app loads the bundled `src/statistical_explorer/data/mid_term_grades.csv` on
 pyproject.toml                 Project metadata and dependencies (managed with uv)
 uv.lock                        Exact dependency versions
 packaging/run_app.py           Entry script for PyInstaller
-docs/                          Sample PDF report
+docs/                          Sample PDF report and screenshots
 src/statistical_explorer/
     __init__.py                main(): starts the app
     data/mid_term_grades.csv   Dataset
