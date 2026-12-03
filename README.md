@@ -21,11 +21,51 @@ Built with Python, Tkinter, pandas, matplotlib and seaborn.
 - Mean
 - Median
 - Mode
-- Variance and Standard Deviation
+- Variance and Standard Deviation (sample, divided by n − 1)
+
+**Report**
+- A 7-page PDF report with charts and short explanations ([sample](docs/College_Analytics_Report.pdf))
+
+## Install and run
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs the right Python version and every dependency for you.
+
+```sh
+git clone https://github.com/youssef-mhmd/statistical-explorer.git
+cd statistical-explorer
+uv run statistical-explorer            # start the app (or: uv run python -m statistical_explorer)
+```
+
+Tkinter comes with Python on Windows and macOS. On Linux, install it with `sudo apt install python3-tk`.
+
+Use the sidebar on the left to switch between the table, graphs and analysis views.
+
+### Generate the PDF report
+
+```sh
+uv run statistical-explorer-report                 # writes College_Analytics_Report.pdf
+uv run statistical-explorer-report my-report.pdf   # or choose the file name
+```
+
+### Run the tests
+
+```sh
+uv run pytest
+```
+
+### Build a standalone executable
+
+```sh
+uv run pyinstaller --noconfirm --clean --onefile --windowed --name StatisticalExplorer \
+    --distpath dist --workpath build --specpath build \
+    --collect-data statistical_explorer --exclude-module pytest packaging/run_app.py
+```
+
+This writes `dist/StatisticalExplorer.exe` on Windows, which runs without Python installed. PyInstaller does not cross-compile, so build on each operating system you want to support.
 
 ## Dataset
 
-The app loads `mid term grades.csv` automatically on startup. It must be in the same folder as `app.py`. It has 500 student records with these columns:
+The app loads the bundled `src/statistical_explorer/data/mid_term_grades.csv` on startup. It has 500 student records with these columns:
 
 | Column | Description |
 |---|---|
@@ -41,46 +81,25 @@ The app loads `mid term grades.csv` automatically on startup. It must be in the 
 | final_score | Final exam score |
 | passed | Yes / No |
 
-## Requirements
-
-- Python 3.8 or newer
-- Tkinter (included with the Windows and macOS installers from python.org; on Linux install it with `sudo apt install python3-tk`)
-- pandas, numpy, matplotlib, seaborn (listed in `requirements.txt`)
-
-## Installation
-
-```bash
-pip install -r requirements.txt
-```
-
-## Usage
-
-Run the app from inside the project folder, so it can find the dataset:
-
-```bash
-python app.py
-```
-
-Use the sidebar on the left to switch between the table, graphs and analysis views.
-
-## Generate the PDF report
-
-```bash
-python generate_report.py
-```
-
-This reads `mid term grades.csv` and writes `College_Analytics_Report.pdf`, a 7-page report with charts and short explanations.
-
 ## Project structure
 
 ```
-app.py                  Main window, sidebar and view switching
-generate_report.py      Builds the PDF report
-parser.py               Markdown table parser (not used by the app)
-requirements.txt        Python dependencies
-mid term grades.csv     Dataset
-views/
-    data_table.py       Data table view
-    graphs/             Bar, scatter, histogram, box and pie charts
-    analysis/           Range, mean, median, mode, variance and std dev
+pyproject.toml                 Project metadata and dependencies (managed with uv)
+uv.lock                        Exact dependency versions
+packaging/run_app.py           Entry script for PyInstaller
+docs/                          Sample PDF report
+src/statistical_explorer/
+    __init__.py                main(): starts the app
+    data/mid_term_grades.csv   Dataset
+    core/                      No Tkinter: testable on its own
+        dataset.py             Load the CSV, find numeric and categorical columns
+        stats.py               Range, mean, median, mode, variance and std dev tables
+    gui/
+        app.py                 Main window, sidebar and view switching
+        data_table.py          Data table view
+        graphs/                Bar, scatter, histogram, box and pie charts
+        analysis/              Range, mean, median, mode, variance and std dev views
+    utils/
+        report.py              Builds the PDF report
+tests/                         pytest suite (the GUI tests drive a hidden window)
 ```

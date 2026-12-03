@@ -1,0 +1,38 @@
+[project]
+name = "statistical-explorer"
+version = "0.1.0"
+description = "Explore student grade data with a sortable table, interactive charts and descriptive statistics"
+readme = "README.md"
+authors = [
+    { name = "Youssef Mohamed", email = "youssef_mhmd7@outlook.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "seaborn>=0.13.2",
+]
+
+[project.scripts]
+statistical-explorer = "statistical_explorer:main"
+statistical-explorer-report = "statistical_explorer.utils.report:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # raised inside seaborn's boxplot, not by this project
+    "ignore:vert. bool was deprecated:matplotlib.MatplotlibDeprecationWarning",
+    # the withdrawn test window is too small to lay out
+    "ignore:Tight layout not applied:UserWarning",
+]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22.3",
+    "pytest>=9.2.0",
+]
